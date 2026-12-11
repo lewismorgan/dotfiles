@@ -1,0 +1,26 @@
+# ~/.zshrc -- managed by chezmoi (edit with `chezmoi edit --apply ~/.zshrc`)
+
+{{ if .isMac -}}
+# Disable homebrew env hints
+export HOMEBREW_NO_ENV_HINTS=1
+{{ end -}}
+# Path to your oh-my-zsh installation.
+export ZSH="$HOME/.oh-my-zsh"
+
+zstyle ':omz:update' mode auto # update automatically without asking
+
+plugins=(zsh-autosuggestions git dotenv nvm vscode docker)
+zstyle ':omz:plugins:nvm' autoload yes
+
+[ -f "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
+
+# Shared aliases, PATH, env (also used by bash)
+[ -f "$HOME/.config/shell/common.sh" ] && . "$HOME/.config/shell/common.sh"
+
+# Config editing: changes go to the dotfiles repo, then get applied
+alias zshconfig="chezmoi edit --apply ~/.zshrc"
+alias lewisterm="chezmoi edit --apply ~/.config/oh-my-posh/lewisterm.omp.json"
+alias ohmyzsh="code ~/.oh-my-zsh"
+
+# Prompt
+command -v oh-my-posh >/dev/null 2>&1 && eval "$(oh-my-posh init zsh --config "$HOME/.config/oh-my-posh/lewisterm.omp.json")"

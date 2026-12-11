@@ -1,0 +1,7 @@
+{{ if .isMac -}}
+eval "$(/opt/homebrew/bin/brew shellenv)"
+{{- else if lookPath "brew" -}}
+eval "$(brew shellenv)"
+{{- else -}}
+# (no Homebrew on this machine)
+{{- end }}

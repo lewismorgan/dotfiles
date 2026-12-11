@@ -1,0 +1,9 @@
+{{- /* Template data used by every *.tmpl file in this repo */ -}}
+{{- $isWSL := and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+
+sourceDir = "~/dev/dotfiles"
+
+[data]
+    isMac = {{ eq .chezmoi.os "darwin" }}
+    isWSL = {{ $isWSL }}
+    isLinux = {{ eq .chezmoi.os "linux" }}

@@ -1,0 +1,32 @@
+[user]
+	name = lewis
+	email = 1057112+lewismorgan@users.noreply.github.com
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINbRUGNcW5pNt3/Zu4jx4eoWjhKLXowogFMyxY1Bepmp
+[init]
+	defaultBranch = main
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[gpg]
+	format = ssh
+[gpg "ssh"]
+{{- if .isMac }}
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+{{- else if .isWSL }}
+	program = "/mnt/c/Program Files/1Password/app/8/op-ssh-sign-wsl.exe"
+{{- end }}
+[commit]
+	gpgsign = true
+[tag]
+	forceSignAnnotated = true
+[credential]
+	helper =
+{{- if .isMac }}
+	helper = /usr/local/share/gcm-core/git-credential-manager
+{{- else if .isWSL }}
+	helper = "/mnt/c/Program Files/Git/mingw64/bin/git-credential-manager.exe"
+{{- end }}
+[credential "https://dev.azure.com"]
+	useHttpPath = true

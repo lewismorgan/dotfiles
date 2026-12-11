@@ -1,0 +1,8 @@
+README.md
+docs
+.gitignore
+
+{{ if ne .chezmoi.os "darwin" }}
+# macOS-only
+.config/op
+{{ end }}

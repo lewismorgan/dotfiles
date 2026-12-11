@@ -1,0 +1,38 @@
+# ~/.config/shell/common.sh -- shared by zsh and bash. Managed by chezmoi; keep POSIX.
+
+# --- PATH / toolchains -------------------------------------------------------
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+# --- editor ------------------------------------------------------------------
+command -v nvim >/dev/null 2>&1 && alias vim='nvim'
+
+# --- ls / colors -------------------------------------------------------------
+# macOS ships BSD ls; GNU coreutils (gls/gdircolors) come from Homebrew.
+if command -v gdircolors >/dev/null 2>&1; then
+  _ls=gls; _dircolors=gdircolors
+else
+  _ls=ls; _dircolors=dircolors
+fi
+if command -v "$_dircolors" >/dev/null 2>&1; then
+  alias ls="$_ls --color=auto"
+  if [ -r "$HOME/.dircolors" ]; then eval "$("$_dircolors" -b "$HOME/.dircolors")"; else eval "$("$_dircolors" -b)"; fi
+fi
+unset _ls _dircolors
+
+# --- tokens / secrets (never hard-code values here) --------------------------
+{{ if .isMac -}}
+# GitHub token for MCP, read from the login Keychain (avoids a Touch ID prompt per command)
+export GITHUB_PERSONAL_ACCESS_TOKEN="$(security find-generic-password -a "$USER" -s github-mcp-token -w 2>/dev/null)"
+{{- else -}}
+if command -v gh >/dev/null 2>&1; then
+  export GITHUB_PERSONAL_ACCESS_TOKEN="$(gh auth token 2>/dev/null)"
+fi
+{{- end }}
+
+# VERCEL_AUTOMATION_BYPASS_SECRET: added in a later step, once the 1Password item exists.
+
+{{ if .isMac -}}
+# 1Password CLI plugins (skip inside Claude Code to avoid a Touch ID prompt per command)
+[ -z "$CLAUDECODE" ] && [ -f "$HOME/.config/op/plugins.sh" ] && . "$HOME/.config/op/plugins.sh"
+{{- end }}

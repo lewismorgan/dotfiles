@@ -1,0 +1,5 @@
+# templates contain {{ }} that prettier cannot parse
+*.tmpl
+# third-party / generated
+dot_config/nvim/lazy-lock.json
+dot_config/nvim/LICENSE

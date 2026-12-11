@@ -1,0 +1,48 @@
+{
+  "files.associations": {
+    "dot_zshrc.tmpl": "shellscript",
+    "dot_zprofile.tmpl": "shellscript",
+    "dot_zshenv": "shellscript",
+    "dot_bashrc": "shellscript",
+    "**/shell/*.sh.tmpl": "shellscript",
+    "dot_gitconfig.tmpl": "git-config",
+    "**/private_config.tmpl": "ssh_config",
+    "dot_dircolors": "shellscript",
+    ".chezmoi.toml.tmpl": "toml",
+    ".chezmoiignore": "ignore"
+  },
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "editor.formatOnSave": false,
+  "[shellscript]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": true,
+    "editor.formatOnSave": false
+  },
+  "[git-config]": {
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2
+  },
+  "[lua]": {
+    "editor.tabSize": 2
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  }
+}
