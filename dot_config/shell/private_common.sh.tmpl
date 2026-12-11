@@ -30,9 +30,21 @@ if command -v gh >/dev/null 2>&1; then
 fi
 {{- end }}
 
-{{ if lookPath "op" -}}
+{{/* Vercel bypass secret from 1Password. Never fatal: warn and continue if unavailable. */ -}}
+{{- $vercel := "" -}}
+{{- if lookPath "op" -}}
+{{-   $vercel = output "sh" "-c" "op read 'op://Personal/Vercel automation bypass/credential' 2>/dev/null </dev/null || true" | trim -}}
+{{-   if not $vercel -}}
+{{-     warnf "common.sh: VERCEL_AUTOMATION_BYPASS_SECRET not set because 1Password CLI is not signed in. Enable Settings > Developer > Integrate with 1Password CLI, unlock the app, then re-run chezmoi apply.\n" -}}
+{{-   end -}}
+{{- else -}}
+{{-   warnf "common.sh: VERCEL_AUTOMATION_BYPASS_SECRET not set because the 1Password CLI (op) is not installed.\n" -}}
+{{- end -}}
+{{ if $vercel -}}
 # Vercel automation bypass: pulled from 1Password at `chezmoi apply` time (rendered file is mode 0600)
-export VERCEL_AUTOMATION_BYPASS_SECRET={{ onepasswordRead "op://Personal/Vercel automation bypass/credential" | quote }}
+export VERCEL_AUTOMATION_BYPASS_SECRET={{ $vercel | quote }}
+{{- else -}}
+# VERCEL_AUTOMATION_BYPASS_SECRET not set: 1Password was unavailable at apply time. Re-run `chezmoi apply`.
 {{- end }}
 
 {{ if .isMac -}}
