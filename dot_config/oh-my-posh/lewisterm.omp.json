@@ -1,100 +1,153 @@
 {
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "transient_prompt": {
+    "foreground": "#48a0c7",
+    "foreground_templates": [
+      "{{ if gt .Code 0 }}#f48771{{ end }}"
+    ],
+    "pre_render": false,
+    "template": "❯ ",
+    "right_template": "<#8c8c8c>\uf017 {{ now | date \"15:04\" }}</>"
+  },
   "blocks": [
     {
+      "type": "prompt",
       "alignment": "left",
       "segments": [
         {
-          "foreground": "#26C6DA",
+          "type": "os",
+          "style": "plain",
+          "foreground": "#c9d1d9",
+          "foreground_templates": [
+            "{{ if .WSL }}#fcc624{{ else if eq .Icon \"\uf17a\" }}#00a4ef{{ else if eq .Icon \"\uf17c\" }}#fcc624{{ end }}"
+          ],
           "properties": {
-            "macos": "mac"
+            "macos": "",
+            "windows": "",
+            "linux": ""
           },
-          "style": "plain",
-          "template": "{{ if .WSL }}WSL at {{ end }}{{.Icon}}",
-          "type": "os"
+          "template": "{{ if .WSL }} {{ end }}{{ .Icon }}"
         },
         {
-          "foreground": "#26C6DA",
+          "type": "session",
           "style": "plain",
-          "template": " {{ .UserName }}: ",
-          "type": "session"
+          "foreground": "#48a0c7",
+          "template": " {{ .UserName }}: "
         },
         {
-          "foreground": "lightGreen",
+          "type": "path",
+          "style": "plain",
+          "foreground": "#7ee787",
           "properties": {
             "style": "folder"
           },
-          "style": "plain",
-          "template": "{{ .Path }} ",
-          "type": "path"
+          "template": "{{ .Path }} "
         },
         {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#73c991",
+          "foreground_templates": [
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#f48771{{ end }}",
+            "{{ if or .Working.Changed (.Staging.Changed) }}#e5ba7d{{ end }}",
+            "{{ if or (gt .Ahead 0) (gt .Behind 0) }}#79c0ff{{ end }}"
+          ],
           "properties": {
-            "branch_icon": "",
+            "branch_icon": " ",
+            "fetch_status": true,
+            "fetch_upstream_icon": true,
             "fetch_stash_count": true
           },
-          "style": "plain",
-          "template": "<#ffffff>on</> {{ .HEAD }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ",
-          "type": "git"
-        },
-        {
-          "foreground": "#906cff",
-          "style": "powerline",
-          "template": "[\ue235 {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}] ",
-          "type": "python"
-        },
-        {
-          "foreground": "#7FD5EA",
-          "style": "powerline",
-          "template": "[\ue626 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}] ",
-          "type": "go"
-        },
-        {
-          "foreground": "#76b367",
-          "style": "powerline",
-          "template": "[\ue718 {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }}] ",
-          "type": "node"
-        },
-        {
-          "foreground": "#f44336",
-          "style": "powerline",
-          "template": "[\ue791{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}] ",
-          "type": "ruby"
-        },
-        {
-          "foreground": "#ea2d2e",
-          "style": "powerline",
-          "template": "[\ue738 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}] ",
-          "type": "java"
-        },
-        {
-          "foreground": "#4063D8",
-          "style": "powerline",
-          "template": " \ue624 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} ",
-          "type": "julia"
+          "template": "<#8c8c8c>on</> {{ .HEAD }}{{ if .Staging.Changed }} <#73c991> {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }} <#ffa657> {{ .Working.String }}</>{{ end }}{{ if gt .Ahead 0 }} <#79c0ff>⇡{{ .Ahead }}</>{{ end }}{{ if gt .Behind 0 }} <#f48771>⇣{{ .Behind }}</>{{ end }}{{ if gt .StashCount 0 }} <#d2a8ff> {{ .StashCount }}</>{{ end }} "
         }
-      ],
-      "type": "prompt"
+      ]
     },
     {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "node",
+          "style": "plain",
+          "foreground": "#73c991",
+          "template": " {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} "
+        },
+        {
+          "type": "rust",
+          "style": "plain",
+          "foreground": "#ffa657",
+          "template": " {{ .Full }} "
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "#d2a8ff",
+          "template": " {{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }} "
+        },
+        {
+          "type": "go",
+          "style": "plain",
+          "foreground": "#79c0ff",
+          "template": " {{ .Full }} "
+        },
+        {
+          "type": "ruby",
+          "style": "plain",
+          "foreground": "#ff7b72",
+          "template": " {{ .Full }} "
+        },
+        {
+          "type": "java",
+          "style": "plain",
+          "foreground": "#ffa198",
+          "template": " {{ .Full }} "
+        },
+        {
+          "type": "julia",
+          "style": "plain",
+          "foreground": "#a5d6ff",
+          "template": " {{ .Full }} "
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#e5ba7d",
+          "properties": {
+            "threshold": 3000,
+            "style": "round"
+          },
+          "template": " {{ .FormattedMs }} "
+        },
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "#8c8c8c",
+          "properties": {
+            "time_format": "15:04"
+          },
+          "template": " {{ .CurrentDate | date .Format }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
       "alignment": "left",
       "newline": true,
       "segments": [
         {
-          "foreground": "#ffffff",
+          "type": "status",
+          "style": "plain",
+          "foreground": "#bfbfbf",
           "foreground_templates": [
-            "{{ if gt .Code 0 }}#ff0000{{ end }}"
+            "{{ if gt .Code 0 }}#f48771{{ end }}"
           ],
-          "options": {
+          "properties": {
             "always_enabled": true
           },
-          "style": "plain",
-          "template": "\u276f ",
-          "type": "status"
+          "template": "❯ "
         }
-      ],
-      "type": "prompt"
+      ]
     }
-  ],
-  "version": 4
+  ]
 }
