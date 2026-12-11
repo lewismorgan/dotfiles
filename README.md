@@ -1,26 +1,54 @@
 # dotfiles
 
-Managed with [chezmoi](https://www.chezmoi.io). This repo is the chezmoi source directory; edit here, never in `~`.
+My shell, git, ssh and editor config, managed with [chezmoi](https://www.chezmoi.io).
+Primary target is macOS; WSL and Linux are supported through templates.
 
-## New machine
-- macOS: `brew install chezmoi`
-- Linux/WSL: `sh -c "$(curl -fsLS get.chezmoi.io)"`
+## Set up a new machine
 
-Then `chezmoi init --apply <github-user>/dotfiles` (or, for a local clone, `chezmoi init --source ~/dev/dotfiles --apply`).
+```sh
+# macOS
+brew install chezmoi
+# Linux / WSL
+sh -c "$(curl -fsLS get.chezmoi.io)"
 
-## Daily workflow
-- `chezmoi edit --apply ~/.zshrc` edit a managed file and apply it
-- `chezmoi diff --no-pager` preview what `apply` would change
-- `chezmoi apply` write the repo state into `~`
-- `chezmoi re-add` pull edits made directly in `~` back into the repo (templates are not re-added)
+chezmoi init --apply lewismorgan/dotfiles
+```
 
-## Layout
-- `.chezmoi.toml.tmpl` template data: `isMac`, `isWSL`, `isLinux`
-- `dot_config/shell/private_common.sh.tmpl` shared PATH, aliases and env for zsh and bash (POSIX)
-- `dot_zshrc.tmpl`, `dot_bashrc` shell-specific parts only
-- `dot_gitconfig.tmpl`, `private_dot_ssh/private_config.tmpl` per-OS signing, credential and agent paths
+Applying reads one secret from 1Password, so the `op` CLI must be signed in first.
+Without `op`, the apply still works and just skips that secret.
+
+## What's managed
+
+| Config | Source |
+| --- | --- |
+| zsh | `dot_zshrc.tmpl`, `dot_zprofile.tmpl`, `dot_zshenv` |
+| bash | `dot_bashrc` |
+| Shared shell (PATH, aliases, env) | `dot_config/shell/private_common.sh.tmpl` |
+| git | `dot_gitconfig.tmpl` |
+| ssh | `private_dot_ssh/private_config.tmpl` |
+| Neovim (NvChad) | `dot_config/nvim/` |
+| Prompt (oh-my-posh) | `dot_config/oh-my-posh/` |
+| gh, dircolors | `dot_config/gh/`, `dot_dircolors` |
+
+Files ending in `.tmpl` branch on `isMac`, `isWSL` and `isLinux`, defined in `.chezmoi.toml.tmpl`.
+
+## Daily use
+
+Edit files in this repo, not in `~`.
+
+```sh
+chezmoi edit --apply ~/.zshrc   # edit a managed file and apply it
+chezmoi diff --no-pager         # preview what apply would change
+chezmoi apply                   # write the repo state into ~
+chezmoi re-add                  # pull edits made directly in ~ back here (not for templates)
+```
 
 ## Secrets
-Never committed. Use `onepasswordRead` in templates (needs the `op` CLI signed in).
-`VERCEL_AUTOMATION_BYPASS_SECRET` comes from 1Password item `op://Personal/Vercel automation bypass/credential`; the rendered `~/.config/shell/common.sh` is mode 0600.
-Not managed: `~/.config/gh/hosts.yml`, ssh keys, `known_hosts`, shell history.
+
+Nothing secret is committed. Templates fetch values from 1Password at apply time with `onepasswordRead`.
+Never managed: `~/.config/gh/hosts.yml`, ssh keys, `known_hosts`, shell history.
+
+## Not yet done
+
+- Package installs (Homebrew, apt) as chezmoi run-once scripts
+- WSL end-to-end test (git signing, credential helper, ssh agent)
