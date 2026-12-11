@@ -29,6 +29,7 @@ Without `op`, the apply still works and just skips that secret.
 | Neovim (NvChad) | `dot_config/nvim/` |
 | Prompt (oh-my-posh) | `dot_config/oh-my-posh/` |
 | gh, dircolors | `dot_config/gh/`, `dot_dircolors` |
+| iTerm2 (macOS only) | `dot_config/iterm2/`, `.chezmoiscripts/run_once_after_iterm2-prefs.sh.tmpl` |
 
 Files ending in `.tmpl` branch on `isMac`, `isWSL` and `isLinux`, defined in `.chezmoi.toml.tmpl`.
 
@@ -42,6 +43,13 @@ chezmoi diff --no-pager         # preview what apply would change
 chezmoi apply                   # write the repo state into ~
 chezmoi re-add                  # pull edits made directly in ~ back here (not for templates)
 ```
+
+## iTerm2
+
+On macOS, a one-time script points iTerm2 at `~/.config/iterm2` and tells it to load its prefs from there.
+Quit iTerm2 before the first `chezmoi apply`. In iTerm2 > Settings > General > Settings, set
+"Save changes" to Automatically, then run `chezmoi re-add` after changing prefs to capture them in this repo.
+Applying without re-adding overwrites prefs changed in iTerm2, so check `chezmoi diff --no-pager` first.
 
 ## Secrets
 

@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Point iTerm2 at the prefs folder managed by chezmoi (~/.config/iterm2).
+# Quit iTerm2 before applying, or it can overwrite these settings on exit.
+defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$HOME/.config/iterm2"
+defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
+{{- end }}

@@ -5,4 +5,5 @@ docs
 {{ if ne .chezmoi.os "darwin" }}
 # macOS-only
 .config/op
+.config/iterm2
 {{ end }}
