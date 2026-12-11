@@ -7,7 +7,6 @@
     "**/shell/*.sh.tmpl": "shellscript",
     "dot_gitconfig.tmpl": "git-config",
     "**/private_config.tmpl": "ssh_config",
-    "dot_dircolors": "shellscript",
     ".chezmoi.toml.tmpl": "toml",
     ".chezmoiignore": "ignore"
   },

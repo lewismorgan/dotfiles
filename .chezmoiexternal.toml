@@ -1,0 +1,6 @@
+# Fetched at apply time instead of vendoring the 700-line file.
+# https://github.com/trapd00r/LS_COLORS
+[".dircolors"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/trapd00r/LS_COLORS/master/LS_COLORS"
+    refreshPeriod = "720h"

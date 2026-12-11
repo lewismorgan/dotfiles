@@ -28,7 +28,8 @@ Without `op`, the apply still works and just skips that secret.
 | ssh | `private_dot_ssh/private_config.tmpl` |
 | Neovim (NvChad) | `dot_config/nvim/` |
 | Prompt (oh-my-posh) | `dot_config/oh-my-posh/` |
-| gh, dircolors | `dot_config/gh/`, `dot_dircolors` |
+| gh | `dot_config/gh/` |
+| dircolors (trapd00r/LS_COLORS, downloaded on apply) | `.chezmoiexternal.toml` |
 | iTerm2 (macOS only) | `dot_config/iterm2/`, `.chezmoiscripts/run_once_after_iterm2-prefs.sh.tmpl` |
 
 Files ending in `.tmpl` branch on `isMac`, `isWSL` and `isLinux`, defined in `.chezmoi.toml.tmpl`.
