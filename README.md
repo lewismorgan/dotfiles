@@ -16,10 +16,11 @@ Then `chezmoi init --apply <github-user>/dotfiles` (or, for a local clone, `chez
 
 ## Layout
 - `.chezmoi.toml.tmpl` template data: `isMac`, `isWSL`, `isLinux`
-- `dot_config/shell/common.sh.tmpl` shared PATH, aliases and env for zsh and bash (POSIX)
+- `dot_config/shell/private_common.sh.tmpl` shared PATH, aliases and env for zsh and bash (POSIX)
 - `dot_zshrc.tmpl`, `dot_bashrc` shell-specific parts only
 - `dot_gitconfig.tmpl`, `private_dot_ssh/private_config.tmpl` per-OS signing, credential and agent paths
 
 ## Secrets
 Never committed. Use `onepasswordRead` in templates (needs the `op` CLI signed in).
+`VERCEL_AUTOMATION_BYPASS_SECRET` comes from 1Password item `op://Personal/Vercel automation bypass/credential`; the rendered `~/.config/shell/common.sh` is mode 0600.
 Not managed: `~/.config/gh/hosts.yml`, ssh keys, `known_hosts`, shell history.

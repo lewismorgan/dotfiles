@@ -30,7 +30,10 @@ if command -v gh >/dev/null 2>&1; then
 fi
 {{- end }}
 
-# VERCEL_AUTOMATION_BYPASS_SECRET: added in a later step, once the 1Password item exists.
+{{ if lookPath "op" -}}
+# Vercel automation bypass: pulled from 1Password at `chezmoi apply` time (rendered file is mode 0600)
+export VERCEL_AUTOMATION_BYPASS_SECRET={{ onepasswordRead "op://Personal/Vercel automation bypass/credential" | quote }}
+{{- end }}
 
 {{ if .isMac -}}
 # 1Password CLI plugins (skip inside Claude Code to avoid a Touch ID prompt per command)
