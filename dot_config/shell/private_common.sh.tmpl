@@ -4,6 +4,14 @@
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
+# pnpm: global packages live in $PNPM_HOME/bin (pnpm 11+)
+{{ if .isMac -}}
+export PNPM_HOME="$HOME/Library/pnpm"
+{{- else -}}
+export PNPM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/pnpm"
+{{- end }}
+case ":$PATH:" in *":$PNPM_HOME/bin:"*) ;; *) export PATH="$PNPM_HOME/bin:$PATH" ;; esac
+
 # --- editor ------------------------------------------------------------------
 command -v nvim >/dev/null 2>&1 && alias vim='nvim'
 

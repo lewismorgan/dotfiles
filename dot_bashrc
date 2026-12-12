@@ -108,12 +108,11 @@ if ! shopt -oq posix; then
   fi
 fi
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
 # Shared aliases, PATH, env (also used by zsh)
 [ -f "$HOME/.config/shell/common.sh" ] && . "$HOME/.config/shell/common.sh"
+
+# Node version manager (switches on cd when a .node-version / .nvmrc is present)
+command -v fnm >/dev/null 2>&1 && eval "$(fnm env --use-on-cd --shell bash)"
 
 # Prompt
 # oh-my-posh needs bash >= 4.2 (macOS ships 3.2)

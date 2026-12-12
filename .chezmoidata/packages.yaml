@@ -1,0 +1,5 @@
+# Packages installed by .chezmoiscripts/run_onchange_before_install-node.sh.tmpl
+packages:
+  brew:
+    - fnm
+    - pnpm

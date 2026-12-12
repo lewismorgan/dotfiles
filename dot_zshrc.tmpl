@@ -9,14 +9,15 @@ export ZSH="$HOME/.oh-my-zsh"
 
 zstyle ':omz:update' mode auto # update automatically without asking
 
-plugins=(zsh-autosuggestions git dotenv nvm vscode docker)
-zstyle ':omz:plugins:nvm' autoload yes
-zstyle ':omz:plugins:nvm' lazy yes
+plugins=(zsh-autosuggestions git dotenv vscode docker)
 
 [ -f "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
 
 # Shared aliases, PATH, env (also used by bash)
 [ -f "$HOME/.config/shell/common.sh" ] && . "$HOME/.config/shell/common.sh"
+
+# Node version manager (switches on cd when a .node-version / .nvmrc is present)
+command -v fnm >/dev/null 2>&1 && eval "$(fnm env --use-on-cd --shell zsh)"
 
 # Config editing: changes go to the dotfiles repo, then get applied
 alias zshconfig="chezmoi edit --apply ~/.zshrc"
