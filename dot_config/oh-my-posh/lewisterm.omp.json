@@ -54,9 +54,9 @@
             "{{ if or (gt .Ahead 0) (gt .Behind 0) }}#79c0ff{{ end }}"
           ],
           "options": {
-            "branch_icon": " "
+            "branch_icon": "  "
           },
-          "template": "<#8c8c8c>on</> {{ .HEAD }}{{ if .Staging.Changed }} <#73c991> {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }} <#ffa657> {{ .Working.String }}</>{{ end }}{{ if gt .Ahead 0 }} <#79c0ff>⇡{{ .Ahead }}</>{{ end }}{{ if gt .Behind 0 }} <#f48771>⇣{{ .Behind }}</>{{ end }}{{ if gt .StashCount 0 }} <#d2a8ff> {{ .StashCount }}</>{{ end }} "
+          "template": "<#8c8c8c>on</> {{ .HEAD }}{{ if .Staging.Changed }}  <#73c991>  {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }}  <#ffa657>  {{ .Working.String }}</>{{ end }}{{ if gt .Ahead 0 }}  <#79c0ff>⇡{{ .Ahead }}</>{{ end }}{{ if gt .Behind 0 }}  <#f48771>⇣{{ .Behind }}</>{{ end }}{{ if gt .StashCount 0 }}  <#d2a8ff>  {{ .StashCount }}</>{{ end }} "
         }
       ]
     },
