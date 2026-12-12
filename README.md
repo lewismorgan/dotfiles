@@ -6,13 +6,11 @@ Primary target is macOS; WSL and Linux are supported through templates.
 ## Set up a new machine
 
 ```sh
-# macOS
-brew install chezmoi
-# Linux / WSL
-sh -c "$(curl -fsLS get.chezmoi.io)"
-
-chezmoi init --apply lewismorgan/dotfiles
+curl -fsSL https://raw.githubusercontent.com/lewismorgan/dotfiles/main/install.sh | sh
 ```
+
+`install.sh` installs Homebrew (macOS), then chezmoi, then runs `chezmoi init --apply lewismorgan/dotfiles`.
+It is safe to re-run. To do it by hand instead: install chezmoi, then `chezmoi init --apply lewismorgan/dotfiles`.
 
 Applying reads one secret from 1Password, so the `op` CLI must be signed in first.
 Without `op`, the apply still works and just skips that secret.

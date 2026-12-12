@@ -7,3 +7,5 @@ docs
 .config/op
 .config/iterm2
 {{ end }}
+
+install.sh
