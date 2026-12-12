@@ -1,0 +1,55 @@
+{{/* chezmoi:modify-template */}}
+{{- /*
+  Merges the keys below into ~/.claude/settings.json and leaves every other key alone
+  (autoMode, anything Claude Code writes at runtime). Arrays listed here replace the live ones.
+*/ -}}
+{{- $current := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $current = .chezmoi.stdin | fromJson -}}
+{{- end -}}
+{{- $managed := `{
+  "model": "opusplan",
+  "theme": "dark",
+  "enabledPlugins": {
+    "frontend-design@anthropic-plugin-directory": true,
+    "context7@anthropic-plugin-directory": true,
+    "skill-creator@anthropic-plugin-directory": true,
+    "code-simplifier@anthropic-plugin-directory": true,
+    "playwright@anthropic-plugin-directory": true,
+    "github@anthropic-plugin-directory": true,
+    "claude-md-management@anthropic-plugin-directory": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "claude-code-setup@anthropic-plugin-directory": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "cloudflare@cloudflare": true
+  },
+  "extraKnownMarketplaces": {
+    "cloudflare": {
+      "source": { "source": "github", "repo": "cloudflare/skills" }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": { "effortLevel": "medium" }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git branch*)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr list*)",
+      "Bash(gh pr diff*)",
+      "Bash(gh pr checks*)",
+      "Bash(gh run view*)",
+      "Bash(gh run list*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(cat .env*)"
+    ]
+  }
+}` | fromJson -}}
+{{- mustMergeOverwrite $current $managed | toPrettyJson }}
