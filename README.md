@@ -29,7 +29,8 @@ Without `op`, the apply still works and just skips that secret.
 | Neovim (NvChad) | `dot_config/nvim/` |
 | Prompt (oh-my-posh) | `dot_config/oh-my-posh/` |
 | gh | `dot_config/gh/` |
-| Node (fnm + pnpm) | `.chezmoidata/packages.yaml`, `.chezmoiscripts/run_onchange_before_install-node.sh.tmpl` |
+| Packages (Homebrew formulae, casks, fonts) | `.chezmoidata/packages.yaml`, `.chezmoiscripts/run_onchange_before_10-packages.sh.tmpl` |
+| Node (fnm LTS + pnpm) | `.chezmoiscripts/run_onchange_before_20-node.sh.tmpl` |
 | dircolors (trapd00r/LS_COLORS, downloaded on apply) | `.chezmoiexternal.toml` |
 | iTerm2 (macOS only) | `dot_config/iterm2/`, `.chezmoiscripts/run_once_after_iterm2-prefs.sh.tmpl` |
 
@@ -60,6 +61,5 @@ Never managed: `~/.config/gh/hosts.yml`, ssh keys, `known_hosts`, shell history.
 
 ## Not yet done
 
-- Package installs beyond Node (Homebrew, apt); the Node script and `.chezmoidata/packages.yaml` are the pattern to extend
-- Linux/WSL path of the Node install script is untested
+- Linux/WSL: the package and Node scripts are untested there (packages are skipped without Homebrew; apt is not covered)
 - WSL end-to-end test (git signing, credential helper, ssh agent)

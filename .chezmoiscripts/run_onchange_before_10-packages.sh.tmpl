@@ -1,0 +1,27 @@
+#!/bin/bash
+# Install the baseline packages from .chezmoidata/packages.yaml. Re-runs when the list changes.
+# packages: {{ .packages | toJson | sha256sum }}
+set -euo pipefail
+
+{{ if .isMac -}}
+eval "$(/opt/homebrew/bin/brew shellenv)"
+{{- else if lookPath "brew" -}}
+eval "$(brew shellenv)"
+{{- else -}}
+echo "No Homebrew on this machine; skipping baseline packages."
+exit 0
+{{- end }}
+
+brew bundle --file=- <<'BREWFILE'
+{{ range .packages.brew -}}
+brew "{{ . }}"
+{{ end -}}
+{{ if .isMac -}}
+{{ range .packages.brew_mac -}}
+brew "{{ . }}"
+{{ end -}}
+{{ range .packages.cask -}}
+cask "{{ . }}"
+{{ end -}}
+{{ end -}}
+BREWFILE

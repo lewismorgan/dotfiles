@@ -1,5 +1,36 @@
-# Packages installed by .chezmoiscripts/run_onchange_before_install-node.sh.tmpl
+# Baseline packages, installed by .chezmoiscripts/run_onchange_before_10-packages.sh.tmpl
+# Edit this list, then `chezmoi apply`; the script re-runs whenever it changes.
+# Nothing is ever uninstalled automatically: remove packages with `brew uninstall` yourself.
 packages:
+  # Formulae on every platform that has Homebrew
   brew:
+    - bash-language-server
+    - chezmoi
     - fnm
+    - gh
+    - git
+    - go
+    - go-task
+    - jandedobbeleer/oh-my-posh/oh-my-posh
+    - just
+    - neovim
     - pnpm
+    - ripgrep
+    - tree-sitter-cli
+    - wget
+    - zsh
+  # macOS only (Linux and WSL get GNU tools natively)
+  brew_mac:
+    - coreutils
+  # macOS only: apps and fonts
+  cask:
+    - 1password
+    - 1password-cli
+    - docker-desktop
+    - font-cascadia-code
+    - font-meslo-lg-nerd-font
+    - git-credential-manager
+    - gitkraken
+    - google-chrome
+    - iterm2
+    - visual-studio-code

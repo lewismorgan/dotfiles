@@ -1,11 +1,13 @@
 #!/bin/bash
-# Node toolchain: fnm (version manager), Node LTS, pnpm. Re-runs when the package list changes.
+# Node toolchain: Node LTS via fnm, pnpm. fnm and pnpm come from the baseline packages when
+# Homebrew is present. Re-runs when the package list changes.
 # packages: {{ .packages | toJson | sha256sum }}
 set -euo pipefail
 
-{{ if or .isMac (lookPath "brew") -}}
-{{- if .isMac }}eval "$(/opt/homebrew/bin/brew shellenv)"{{ end }}
-brew install {{ .packages.brew | join " " }}
+{{ if .isMac -}}
+eval "$(/opt/homebrew/bin/brew shellenv)"
+{{- else if lookPath "brew" -}}
+eval "$(brew shellenv)"
 {{- else -}}
 # Linux / WSL without Homebrew: fnm's installer, then pnpm's standalone installer
 command -v fnm >/dev/null 2>&1 || curl -fsSL https://fnm.vercel.app/install | bash -s -- --skip-shell
