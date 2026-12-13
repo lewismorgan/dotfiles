@@ -13,9 +13,12 @@ packages:
     - go-task
     - jandedobbeleer/oh-my-posh/oh-my-posh
     - just
+    - lua-language-server
     - neovim
     - pnpm
     - ripgrep
+    - shellcheck
+    - shfmt
     - tree-sitter-cli
     - wget
     - zsh
