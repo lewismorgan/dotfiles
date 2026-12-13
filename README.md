@@ -73,6 +73,23 @@ security add-generic-password -U -a "$USER" -s vercel-automation-bypass -w
 On Linux and WSL, the GitHub token comes from `gh`, and the Vercel secret is read from 1Password at apply time.
 Never managed: `~/.config/gh/hosts.yml`, ssh keys, `known_hosts`, shell history.
 
+### VS Code Agents window (macOS)
+
+This lets the Claude agent in VS Code's Agents window use a Claude subscription, while terminals keep the normal `claude login`
+(see [anthropics/claude-code#104837](https://github.com/anthropics/claude-code/issues/104837)).
+`.zshrc` exports the token only while VS Code reads the shell environment.
+
+1. In a terminal outside VS Code, run `claude setup-token` and copy the token. It lasts one year.
+2. Save it, pasting at the prompt: `security add-generic-password -U -a "$USER" -s vscode-claude-oauth -w`
+3. In VS Code's user `settings.json` (not managed here), keep the token out of its terminals:
+   ```json
+   "terminal.integrated.env.osx": { "CLAUDE_CODE_OAUTH_TOKEN": null }
+   ```
+4. Quit VS Code and reopen it from the Dock or Spotlight, not with `code`.
+5. In the Agents window, start a session with the **Claude** agent and send a message. The first one downloads the Claude SDK; reopen VS Code if the models don't appear.
+
+The model names without version numbers (Opus, Sonnet, ...) use the subscription; the versioned ones use Copilot.
+
 ## Not yet done
 
 - Linux/WSL: the package and Node scripts are untested there (packages are skipped without Homebrew; apt is not covered)
