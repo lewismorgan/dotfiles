@@ -11,10 +11,10 @@ packages:
     - git
     - go
     - go-task
-    - jandedobbeleer/oh-my-posh/oh-my-posh
     - just
     - lua-language-server
     - neovim
+    - oh-my-posh
     - pnpm
     - ripgrep
     - shellcheck
