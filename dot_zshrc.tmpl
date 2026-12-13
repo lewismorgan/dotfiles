@@ -22,7 +22,7 @@ command -v fnm >/dev/null 2>&1 && eval "$(fnm env --use-on-cd --shell zsh)"
 # Config editing: changes go to the dotfiles repo, then get applied
 alias zshconfig="chezmoi edit --apply ~/.zshrc"
 alias lewisterm="chezmoi edit --apply ~/.config/oh-my-posh/lewisterm.omp.json"
-alias ohmyzsh="code ~/.oh-my-zsh"
+alias commonsh="chezmoi edit --apply ~/.config/shell/common.sh"
 
 # Prompt
 command -v oh-my-posh >/dev/null 2>&1 && eval "$(oh-my-posh init zsh --config "$HOME/.config/oh-my-posh/lewisterm.omp.json")"
