@@ -13,7 +13,10 @@ export PNPM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/pnpm"
 case ":$PATH:" in *":$PNPM_HOME/bin:"*) ;; *) export PATH="$PNPM_HOME/bin:$PATH" ;; esac
 
 # --- editor ------------------------------------------------------------------
-command -v nvim >/dev/null 2>&1 && alias vim='nvim'
+if command -v nvim >/dev/null 2>&1; then
+  alias vim='nvim'
+  export EDITOR=nvim
+fi
 
 # --- ls / colors -------------------------------------------------------------
 # macOS ships BSD ls; GNU coreutils (gls/gdircolors) come from Homebrew.
