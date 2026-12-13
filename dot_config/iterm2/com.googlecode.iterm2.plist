@@ -350,6 +350,8 @@
 			<string></string>
 			<key>Show Mark Indicators</key>
 			<false/>
+			<key>Show Rich Tab Content</key>
+			<true/>
 			<key>Silence Bell</key>
 			<false/>
 			<key>Sync Title</key>
@@ -419,6 +421,8 @@
 	<false/>
 	<key>SoundForEsc</key>
 	<false/>
+	<key>TabViewType</key>
+	<integer>2</integer>
 	<key>VisualIndicatorForEsc</key>
 	<false/>
 	<key>Workgroups</key>
