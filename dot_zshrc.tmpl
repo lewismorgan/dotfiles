@@ -24,5 +24,19 @@ alias zshconfig="chezmoi edit --apply ~/.zshrc"
 alias lewisterm="chezmoi edit --apply ~/.config/oh-my-posh/lewisterm.omp.json"
 alias commonsh="chezmoi edit --apply ~/.config/shell/common.sh"
 
+{{ if .isMac -}}
+# Claude token for VS Code's Agents window only (anthropics/claude-code#104837).
+# VS Code sets VSCODE_RESOLVING_ENVIRONMENT while it reads the shell env; other
+# shells keep the normal `claude login`.
+if [[ -n "$VSCODE_RESOLVING_ENVIRONMENT" ]]; then
+  _claude_token="$(security find-generic-password -s vscode-claude-oauth -w 2>/dev/null)"
+  [[ -n "$_claude_token" ]] && export CLAUDE_CODE_OAUTH_TOKEN="$_claude_token"
+  unset _claude_token
+elif [[ "$TERM_PROGRAM" == vscode ]]; then
+  unset CLAUDE_CODE_OAUTH_TOKEN
+fi
+
+{{ end -}}
+
 # Prompt
 command -v oh-my-posh >/dev/null 2>&1 && eval "$(oh-my-posh init zsh --config "$HOME/.config/oh-my-posh/lewisterm.omp.json")"
