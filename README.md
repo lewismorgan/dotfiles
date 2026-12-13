@@ -12,7 +12,8 @@ curl -fsSL https://raw.githubusercontent.com/lewismorgan/dotfiles/main/install.s
 `install.sh` installs Homebrew (macOS), then chezmoi, then runs `chezmoi init --apply lewismorgan/dotfiles`.
 It is safe to re-run. To do it by hand instead: install chezmoi, then `chezmoi init --apply lewismorgan/dotfiles`.
 
-Applying reads one secret from 1Password, so the `op` CLI must be signed in first.
+On macOS, the shell reads secrets from the login Keychain (see [Secrets](#secrets)).
+On Linux and WSL, applying reads one secret from 1Password, so the `op` CLI must be signed in first.
 Without `op`, the apply still works and just skips that secret.
 
 ## What's managed
@@ -61,7 +62,15 @@ Applying without re-adding overwrites prefs changed in iTerm2, so check `chezmoi
 
 ## Secrets
 
-Nothing secret is committed. Templates fetch values from 1Password at apply time with `onepasswordRead`.
+Nothing secret is committed. On macOS, `common.sh` reads tokens from the login Keychain when the shell starts.
+Add each one once per machine (the command prompts for the value):
+
+```sh
+security add-generic-password -U -a "$USER" -s github-mcp-token -w
+security add-generic-password -U -a "$USER" -s vercel-automation-bypass -w
+```
+
+On Linux and WSL, the GitHub token comes from `gh`, and the Vercel secret is read from 1Password at apply time.
 Never managed: `~/.config/gh/hosts.yml`, ssh keys, `known_hosts`, shell history.
 
 ## Not yet done

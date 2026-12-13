@@ -41,6 +41,11 @@ if command -v gh >/dev/null 2>&1; then
 fi
 {{- end }}
 
+{{ if .isMac -}}
+# Vercel automation bypass, read from the login Keychain (no 1Password prompt on apply). To set or rotate:
+#   security add-generic-password -U -a "$USER" -s vercel-automation-bypass -w
+export VERCEL_AUTOMATION_BYPASS_SECRET="$(security find-generic-password -a "$USER" -s vercel-automation-bypass -w 2>/dev/null)"
+{{- else -}}
 {{/* Vercel bypass secret from 1Password. Never fatal: warn and continue if unavailable. */ -}}
 {{- $vercel := "" -}}
 {{- if lookPath "op" -}}
@@ -56,6 +61,7 @@ fi
 export VERCEL_AUTOMATION_BYPASS_SECRET={{ $vercel | quote }}
 {{- else -}}
 # VERCEL_AUTOMATION_BYPASS_SECRET not set: 1Password was unavailable at apply time. Re-run `chezmoi apply`.
+{{- end }}
 {{- end }}
 
 {{ if .isMac -}}
