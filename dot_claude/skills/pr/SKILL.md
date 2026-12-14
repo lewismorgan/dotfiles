@@ -4,6 +4,7 @@ description: Commit finished work if asked, push the current branch, open or upd
 argument-hint: '[commit subject? + notes: what changed, what was tested, Fixes #n]'
 context: fork
 agent: general-purpose
+model: sonnet
 allowed-tools:
   - Bash(git status *)
   - Bash(git fetch *)
