@@ -12,16 +12,16 @@
   "theme": "dark",
   "enabledPlugins": {
     "frontend-design@anthropic-plugin-directory": true,
-    "context7@anthropic-plugin-directory": true,
-    "skill-creator@anthropic-plugin-directory": true,
-    "code-simplifier@anthropic-plugin-directory": true,
-    "playwright@anthropic-plugin-directory": true,
-    "github@anthropic-plugin-directory": true,
-    "claude-md-management@anthropic-plugin-directory": true,
-    "typescript-lsp@claude-plugins-official": true,
-    "claude-code-setup@anthropic-plugin-directory": true,
-    "rust-analyzer-lsp@claude-plugins-official": true,
-    "cloudflare@cloudflare": true
+    "context7@anthropic-plugin-directory": false,
+    "skill-creator@anthropic-plugin-directory": false,
+    "code-simplifier@anthropic-plugin-directory": false,
+    "playwright@anthropic-plugin-directory": false,
+    "github@anthropic-plugin-directory": false,
+    "claude-md-management@anthropic-plugin-directory": false,
+    "typescript-lsp@claude-plugins-official": false,
+    "claude-code-setup@anthropic-plugin-directory": false,
+    "rust-analyzer-lsp@claude-plugins-official": false,
+    "cloudflare@cloudflare": false
   },
   "extraKnownMarketplaces": {
     "cloudflare": {
@@ -32,6 +32,7 @@
     "claude-opus-5-5": { "effortLevel": "medium" }
   },
   "permissions": {
+    "defaultMode": "auto",
     "allow": [
       "Bash(git status*)",
       "Bash(git diff*)",
