@@ -10,19 +10,6 @@
 {{- $managed := `{
   "model": "opusplan",
   "theme": "dark",
-  "enabledPlugins": {
-    "frontend-design@anthropic-plugin-directory": true,
-    "context7@anthropic-plugin-directory": false,
-    "skill-creator@anthropic-plugin-directory": false,
-    "code-simplifier@anthropic-plugin-directory": false,
-    "playwright@anthropic-plugin-directory": false,
-    "github@anthropic-plugin-directory": false,
-    "claude-md-management@anthropic-plugin-directory": false,
-    "typescript-lsp@claude-plugins-official": false,
-    "claude-code-setup@anthropic-plugin-directory": false,
-    "rust-analyzer-lsp@claude-plugins-official": false,
-    "cloudflare@cloudflare": false
-  },
   "extraKnownMarketplaces": {
     "cloudflare": {
       "source": { "source": "github", "repo": "cloudflare/skills" }
@@ -53,4 +40,12 @@
     ]
   }
 }` | fromJson -}}
-{{- mustMergeOverwrite $current $managed | toPrettyJson }}
+{{- $merged := mustMergeOverwrite $current $managed -}}
+{{- /* Set one at a time: a merge won't overwrite a live `true` with `false`. */ -}}
+{{- if not (hasKey $merged "enabledPlugins") -}}
+{{-   $_ := set $merged "enabledPlugins" dict -}}
+{{- end -}}
+{{- range .claude.plugins -}}
+{{-   $_ := set $merged.enabledPlugins . false -}}
+{{- end -}}
+{{- $merged | toPrettyJson }}
