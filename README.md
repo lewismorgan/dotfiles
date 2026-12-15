@@ -32,7 +32,7 @@ Without `op`, the apply still works and just skips that secret.
 | Node (fnm LTS + pnpm) | `.chezmoiscripts/run_onchange_before_20-node.sh.tmpl` |
 | dircolors (trapd00r/LS_COLORS, downloaded on apply) | `.chezmoiexternal.toml` |
 | iTerm2 (macOS only) | `dot_config/iterm2/`, `.chezmoiscripts/run_once_after_iterm2-prefs.sh.tmpl` |
-| Claude Code (`~/.claude`): global CLAUDE.md, skills (`/pr`, `/review-comments`, `/merge-cleanup`), settings merge, plugins | `dot_claude/`, `.chezmoidata/claude.yaml` |
+| Claude Code (`~/.claude`): global CLAUDE.md, skills (`/pr`, `/review-comments`, `/merge-cleanup`), initial settings, plugins | `dot_claude/`, `.chezmoidata/claude.yaml` |
 
 Files ending in `.tmpl` branch on `isMac`, `isWSL` and `isLinux`, defined in `.chezmoi.toml.tmpl`.
 
@@ -58,9 +58,9 @@ Applying without re-adding overwrites prefs changed in iTerm2, so check `chezmoi
 
 `dot_claude/` installs a global `CLAUDE.md` and three skills into `~/.claude`. chezmoi only adds files there and never prunes, because Claude Code keeps its own state in that folder.
 
-`~/.claude/settings.json` is built by `dot_claude/modify_settings.json`, a chezmoi modify-template. It merges the keys it lists (model, theme, plugins, `permissions`) into the live file and leaves everything else alone, including `autoMode`. Arrays it lists replace the live ones on apply, so copy anything you add to `permissions.allow` through the UI into that file to keep it. The `.tmpl` extension must stay off the filename, or chezmoi won't pass the current file in.
+`~/.claude/settings.json` is only a starting point for new machines. `dot_claude/create_settings.json.tmpl` (model, theme, `permissions`, plugins disabled) is written when the file doesn't exist, and chezmoi never changes it after that. If Claude Code has already created the file, it is left as it is.
 
-The plugins in `.chezmoidata/claude.yaml` are installed at user scope and kept disabled; enable what a project needs in that project's settings. `chezmoi apply` sets them back to disabled in `~/.claude/settings.json`. Plugins not listed there are left alone.
+The plugins in `.chezmoidata/claude.yaml` are installed at user scope and disabled when first installed; enable what a project needs in that project's settings.
 
 ## Secrets
 
