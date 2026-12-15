@@ -32,6 +32,7 @@ packages:
     - docker-desktop
     - font-cascadia-code
     - font-meslo-lg-nerd-font
+    - font-monaspace
     - git-credential-manager
     - gitkraken
     - google-chrome

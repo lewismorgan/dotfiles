@@ -8,7 +8,7 @@
     ],
     "pre_render": false,
     "template": "❯ ",
-    "right_template": "<#8c8c8c>\uf017 {{ now | date \"15:04\" }}</>"
+    "right_template": "<#8c8c8c>◷ {{ now | date \"15:04\" }}</>"
   },
   "blocks": [
     {
@@ -20,14 +20,15 @@
           "style": "plain",
           "foreground": "#c9d1d9",
           "foreground_templates": [
-            "{{ if .WSL }}#fcc624{{ else if eq .Icon \"\uf17a\" }}#00a4ef{{ else if eq .Icon \"\uf17c\" }}#fcc624{{ end }}"
+            "{{ if .WSL }}#fcc624{{ else if eq .Icon \"win\" }}#00a4ef{{ else if ne .Icon \"mac\" }}#fcc624{{ end }}"
           ],
           "options": {
-            "macos": "",
-            "windows": "",
-            "linux": ""
+            "macos": "mac",
+            "windows": "win",
+            "linux": "linux",
+            "display_distro_name": true
           },
-          "template": "{{ if .WSL }} {{ end }}{{ .Icon }}"
+          "template": "<i>{{ if .WSL }}wsl·{{ end }}{{ .Icon }}</i>"
         },
         {
           "type": "session",
@@ -54,9 +55,16 @@
             "{{ if or (gt .Ahead 0) (gt .Behind 0) }}#79c0ff{{ end }}"
           ],
           "options": {
-            "branch_icon": "  "
+            "branch_icon": "\ue0a0 ",
+            "commit_icon": "@",
+            "tag_icon": "# ",
+            "rebase_icon": "↻ ",
+            "cherry_pick_icon": "✔ ",
+            "revert_icon": "↩ ",
+            "merge_icon": "⋈ ",
+            "no_commits_icon": "∅ "
           },
-          "template": "<#8c8c8c>on</> {{ .HEAD }}{{ if .Staging.Changed }}  <#73c991>  {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }}  <#ffa657>  {{ .Working.String }}</>{{ end }}{{ if gt .Ahead 0 }}  <#79c0ff>⇡{{ .Ahead }}</>{{ end }}{{ if gt .Behind 0 }}  <#f48771>⇣{{ .Behind }}</>{{ end }}{{ if gt .StashCount 0 }}  <#d2a8ff>  {{ .StashCount }}</>{{ end }} "
+          "template": "<#8c8c8c><i>on</i></> {{ .HEAD }}{{ if .Staging.Changed }}  <#73c991>✓ {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }}  <#ffa657>± {{ .Working.String }}</>{{ end }}{{ if gt .Ahead 0 }}  <#79c0ff>↑{{ .Ahead }}</>{{ end }}{{ if gt .Behind 0 }}  <#f48771>↓{{ .Behind }}</>{{ end }}{{ if gt .StashCount 0 }}  <#d2a8ff>≡ {{ .StashCount }}</>{{ end }} "
         }
       ]
     },
@@ -68,43 +76,50 @@
           "type": "node",
           "style": "plain",
           "foreground": "#73c991",
-          "template": " {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} "
+          "template": " {{ if .PackageManagerIcon }}<i>{{ .PackageManagerIcon }}</i> {{ end }}<i>node</i> {{ .Full }} ",
+          "options": {
+            "fetch_package_manager": true,
+            "npm_icon": "npm",
+            "pnpm_icon": "pnpm",
+            "yarn_icon": "yarn",
+            "bun_icon": "bun"
+          }
         },
         {
           "type": "rust",
           "style": "plain",
           "foreground": "#ffa657",
-          "template": " {{ .Full }} "
+          "template": " <i>rust</i> {{ .Full }} "
         },
         {
           "type": "python",
           "style": "plain",
           "foreground": "#d2a8ff",
-          "template": " {{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }} "
+          "template": " <i>py</i> {{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }} "
         },
         {
           "type": "go",
           "style": "plain",
           "foreground": "#79c0ff",
-          "template": " {{ .Full }} "
+          "template": " <i>go</i> {{ .Full }} "
         },
         {
           "type": "ruby",
           "style": "plain",
           "foreground": "#ff7b72",
-          "template": " {{ .Full }} "
+          "template": " <i>ruby</i> {{ .Full }} "
         },
         {
           "type": "java",
           "style": "plain",
           "foreground": "#ffa198",
-          "template": " {{ .Full }} "
+          "template": " <i>java</i> {{ .Full }} "
         },
         {
           "type": "julia",
           "style": "plain",
           "foreground": "#a5d6ff",
-          "template": " {{ .Full }} "
+          "template": " <i>julia</i> {{ .Full }} "
         },
         {
           "type": "executiontime",
@@ -114,7 +129,7 @@
             "threshold": 3000,
             "style": "round"
           },
-          "template": " {{ .FormattedMs }} "
+          "template": " ⧗ {{ .FormattedMs }} "
         },
         {
           "type": "time",
@@ -123,7 +138,7 @@
           "options": {
             "time_format": "15:04"
           },
-          "template": " {{ .CurrentDate | date .Format }}"
+          "template": " ◷ {{ .CurrentDate | date .Format }}"
         }
       ]
     },
