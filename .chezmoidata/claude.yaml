@@ -1,0 +1,19 @@
+# Claude Code plugins to keep installed at user scope, all disabled by default.
+# Enable one per project as needed. Used by dot_claude/modify_settings.json and
+# .chezmoiscripts/run_onchange_after_30-claude-plugins.sh.tmpl.
+claude:
+  plugins:
+    - claude-code-setup@anthropic-plugin-directory
+    - claude-md-management@anthropic-plugin-directory
+    - cloudflare@cloudflare
+    - code-review-anthropics@anthropic-plugin-directory
+    - code-simplifier@anthropic-plugin-directory
+    - context7@anthropic-plugin-directory
+    - feature-dev@anthropic-plugin-directory
+    - frontend-design@anthropic-plugin-directory
+    - github@anthropic-plugin-directory
+    - playwright@anthropic-plugin-directory
+    - pr-review-toolkit@anthropic-plugin-directory
+    - rust-analyzer-lsp@claude-plugins-official
+    - skill-creator@anthropic-plugin-directory
+    - typescript-lsp@claude-plugins-official

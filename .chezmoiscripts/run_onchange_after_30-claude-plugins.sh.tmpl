@@ -1,0 +1,26 @@
+#!/bin/bash
+# Install the Claude Code plugins from .chezmoidata/claude.yaml, disabled.
+# Re-runs when the list changes or the claude CLI appears.
+# plugins: {{ .claude.plugins | toJson | sha256sum }}
+# claude: {{ lookPath "claude" }}
+set -euo pipefail
+
+if ! command -v claude >/dev/null; then
+  echo "No claude CLI on this machine; skipping Claude Code plugins."
+  exit 0
+fi
+
+marketplaces=$(claude plugin marketplace list)
+grep -q claude-plugins-official <<<"$marketplaces" || claude plugin marketplace add anthropics/claude-plugins-official
+grep -qw cloudflare <<<"$marketplaces" || claude plugin marketplace add cloudflare/skills
+
+installed="$HOME/.claude/plugins/installed_plugins.json"
+failed=0
+for plugin in{{ range .claude.plugins }} {{ . | quote }}{{ end }}; do
+  # Leave installed plugins alone; installing enables one, so disable it again.
+  if [ -f "$installed" ] && grep -qF "\"$plugin\"" "$installed"; then
+    continue
+  fi
+  { claude plugin install "$plugin" && claude plugin disable "$plugin"; } || failed=1
+done
+exit "$failed"
