@@ -50,9 +50,12 @@ chezmoi re-add                  # pull edits made directly in ~ back here (not f
 ## iTerm2
 
 On macOS, a one-time script points iTerm2 at `~/.config/iterm2` and tells it to load its prefs from there.
-Quit iTerm2 before the first `chezmoi apply`. In iTerm2 > Settings > General > Settings, set
-"Save changes" to Automatically, then run `chezmoi re-add` after changing prefs to capture them in this repo.
-Applying without re-adding overwrites prefs changed in iTerm2, so check `chezmoi diff --no-pager` first.
+Quit iTerm2 before the first `chezmoi apply`.
+
+The plist there is only a starting point for new machines: `dot_config/iterm2/create_com.googlecode.iterm2.plist`
+is written when the file doesn't exist, and chezmoi never changes it after that. To refresh the baseline, copy
+`~/.config/iterm2/com.googlecode.iterm2.plist` over that file and check the diff before committing, because
+iTerm2 can also write local-only data there, such as Dynamic Profiles.
 
 ## Claude Code
 
