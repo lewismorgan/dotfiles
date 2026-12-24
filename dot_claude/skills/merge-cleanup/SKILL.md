@@ -24,7 +24,7 @@ git pull --rebase
 
 Squash merges leave branches that `git branch --merged` doesn't catch, so ask GitHub:
 
-- For each local branch other than the default: `gh pr list --state merged --head <branch> --json number --limit 1`. Merged PR found: delete it locally with `git branch -D <branch>`, and on origin with `git push origin --delete <branch>` if `git ls-remote --heads origin <branch>` still shows it.
+- For each local branch other than the default: `gh pr list --state merged --head <branch> --json number,headRefOid --limit 1`. A merged PR alone is not enough, since the branch may have gained commits since or had its name reused. Delete only if the branch tip is that `headRefOid` or an ancestor of it (`git merge-base --is-ancestor <branch> <headRefOid>`; if that commit is missing locally, run `git fetch origin pull/<number>/head` first): locally with `git branch -D <branch>`, and on origin with `git push origin --delete <branch>` if `git ls-remote --heads origin <branch>` shows that same commit or an ancestor of it. Otherwise keep it and report it.
 - A branch with no merged PR (open PR, no PR, or unpushed commits) is **never** deleted. List those in the report and leave them.
 - Never delete `main`, `develop` or the current branch.
 

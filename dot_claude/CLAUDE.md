@@ -23,5 +23,5 @@ Applies in every project. A project's own CLAUDE.md/AGENTS.md and `.claude/` ski
 ## Skills available everywhere
 
 - `/pr`: commit if asked, push, open or update the PR (stack-aware, new PRs as drafts); waits for CI if the PR has checks.
-- `/review-comments`: triage PR review comments, fix the real ones, reply and resolve.
+- `/review-comments`: triage PR review comments, fix the ones I approve (all the real ones if passed `fix`), reply and resolve.
 - `/merge-cleanup`: after a merge, sync the default branch, delete merged branches and worktrees, watch CI.
